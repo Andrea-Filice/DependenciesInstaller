@@ -51,7 +51,7 @@ namespace Configurator
             {
                 //Starting up the build
                 form.buildLogs.ForeColor = Color.DarkCyan;
-                form.buildLogs.Text = $"{GetCurrentDate()}: Starting building Installer.exe...";
+                form.buildLogs.Text = $"{GetCurrentDate()}: Building Installer.exe...";
                 form.progressBar.Value = 20;
                 _state = TaskbarProgressBarState.Normal;
                 UpdateTaskbar(form.progressBar.Value, _state);
@@ -60,7 +60,7 @@ namespace Configurator
 
                 //Get base directory path
                 baseFolderPath = Path.GetDirectoryName(path);
-                form.buildLogs.Text = $"{GetCurrentDate()}: Finding base Path...";
+                form.buildLogs.Text = $"{GetCurrentDate()}: Finding base path...";
                 Console.WriteLine(GetCurrentDate() + ": Base Folder: " + baseFolderPath);
                 form.progressBar.Value = 40;
                 _state = TaskbarProgressBarState.Normal;
@@ -75,7 +75,7 @@ namespace Configurator
                     Directory.CreateDirectory(gamePath);
                 else
                 {
-                    MessageBox.Show($"A folder with the name of \"Game\" already exists. The program will copy files into that folder.", "Build Paused", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    MessageBox.Show($"A folder named \"Game\" already exists. The program will copy files into that folder.", "Build Paused", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     _state = TaskbarProgressBarState.Paused;
                     UpdateTaskbar(form.progressBar.Value, _state);
                 }
@@ -218,7 +218,7 @@ namespace Configurator
                 {
                     if (File.Exists(Path.Combine(gamePath, "Install_EasyAntiCheat.bat")) || File.Exists(Path.Combine(gamePath, "Install_EasyAntiCheat_old.bat")))
                     {
-                        MessageBox.Show($"An error occurred during the build, which has now been canceled. Error: Installer.exe already exists.", "Build Failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        MessageBox.Show($"An error occurred during the build, so it was canceled. Error: Installer.exe already exists.", "Build Failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
                         form.buildLogs.ForeColor = Color.Red;
                         form.buildLogs.AutoEllipsis = true;
                         form.buildLogs.Text = $"{GetCurrentDate()}: BUILD FAILED! Error: Installer.exe already exists.";
@@ -308,7 +308,7 @@ namespace Configurator
             }
             catch (Win32Exception ex)
             {
-                //NOTE: Catch the Win32Exception for non-base privilegies of Configurator App.
+                //NOTE: Catch the Win32Exception for non-base privileges of Configurator App.
                 throw new ExecuteFailedException(ex);
             }
         }

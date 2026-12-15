@@ -28,7 +28,7 @@ namespace Configurator
             if (buildInProgress)
             {
                 Console.WriteLine(": " + buildInProgress);
-                var msg = MessageBox.Show("There is a build currently running, are you sure you want to exit?", "Are you sure?", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation);
+                var msg = MessageBox.Show("A build is currently running. Are you sure you want to exit?", "Are you sure?", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation);
                 if (msg == DialogResult.Yes)
                     Application.Exit();
             }
@@ -62,17 +62,17 @@ namespace Configurator
 
                     if (result < 0)
                     {
-                        var message = MessageBox.Show("A new update is available! (v. " + latestVersion + "), Do you want to update it?", "Updater", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation);
+                        var message = MessageBox.Show("A new update is available! (v. " + latestVersion + "). Do you want to install the update?", "Updater", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation);
                         if (message == DialogResult.Yes)
                             Process.Start("https://github.com/Andrea-Filice/DependenciesInstaller/releases/latest");
                     }
                     else
-                        MessageBox.Show("You have the latest version available.", "Updater", MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+                        MessageBox.Show("The latest version is already installed.", "Updater", MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
                 }
             }
             catch (WebException)
             {
-                MessageBox.Show("Unable to check for Updates. Please check your internet connection and try again.", "Updater", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Unable to check for updates. Please check your internet connection and try again.", "Updater", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             catch (Exception ex)
             {
@@ -86,7 +86,7 @@ namespace Configurator
         {
             if (buildInProgress)
             {
-                var msg = MessageBox.Show("There is a build currently running, are you sure you want to exit?", "Are you sure?", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation);
+                var msg = MessageBox.Show("A build is currently running. Are you sure you want to exit?", "Are you sure?", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation);
                 
                 e.Cancel = msg == DialogResult.No;
             }

@@ -7,7 +7,7 @@ namespace Configurator.Exceptions
     {
         public ExecuteFailedException(Exception ex)
         {
-            MessageBox.Show($"An unknown error occurred during the \"Test\" phase.\nError: {ex}", "Unknown Error Occurred", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            MessageBox.Show($"An unknown error occurred during the \"test\" phase.\nError: {ex}", "Unknown Error Occurred", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }
 }

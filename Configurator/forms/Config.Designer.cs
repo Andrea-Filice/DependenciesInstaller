@@ -70,7 +70,7 @@ namespace Configurator
             this.labelStart.Name = "labelStart";
             this.labelStart.Size = new System.Drawing.Size(422, 45);
             this.labelStart.TabIndex = 0;
-            this.labelStart.Text = "Configure Easy-AntiCheat";
+            this.labelStart.Text = "Configure Easy Anti-Cheat";
             // 
             // gameFolder
             // 
@@ -403,8 +403,8 @@ namespace Configurator
         //Open dialog box for choose the actual folder
         public void OpenFolderBrowser()
         {
-            //Adding depscription to dialog
-            browserDialog.Description = "Select the Game Folder of your game to continue.";
+            //Adding description to dialog
+            browserDialog.Description = "Select your game's folder to continue.";
 
             //Get if dialog is closed and get the Folder Selected
             if(browserDialog.ShowDialog() == DialogResult.OK)
