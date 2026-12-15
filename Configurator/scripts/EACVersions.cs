@@ -2,6 +2,6 @@
 {
     public class EACVersions
     {
-        public static string[] compatibleVersions = { "v2611", "v2610.1" };
+        public static string[] compatibleVersions = { "v2612", "v2611" };
     }
 }
